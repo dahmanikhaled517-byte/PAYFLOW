@@ -1,0 +1,15 @@
+{
+  "name": "PAYFLOW - Salary Manager",
+  "short_name": "PAYFLOW",
+  "description": "إدارة ذكية، حسابات دقيقة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ef",
+  "theme_color": "#087b58",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087b58">
+  <meta name="description" content="PAYFLOW - إدارة ذكية، حسابات دقيقة. حاسبة رواتب مرنة مع سجل شهري ونسخ احتياطي.">
+  <title>PAYFLOW | إدارة ذكية، حسابات دقيقة</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PAYFLOW">
+      <img src="assets/icon.svg" alt="" class="brand-icon">
+      <span><strong>PAYFLOW</strong><small data-i18n="tagline">إدارة ذكية، حسابات دقيقة</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="language-label" for="languageSelect" data-i18n="language">اللغة</label>
+      <select id="languageSelect" aria-label="Language">
+        <option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
+      </select>
+      <button id="themeToggle" class="icon-button" type="button" title="تبديل المظهر" aria-label="تبديل المظهر">◐</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" data-i18n="workspace">مساحة إدارة الرواتب</p>
+        <h1 data-i18n="welcome">مرحباً بك في PAYFLOW</h1>
+        <p class="muted" data-i18n="intro">أدخل بيانات الشهر، راجع الحساب، ثم احفظ النتيجة في سجلك.</p>
+      </div>
+      <div class="month-pill"><span data-i18n="currentMonth">الشهر المحدد</span><strong id="monthBadge">—</strong></div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="calculator" data-i18n="calculatorTab">حساب الراتب</button>
+      <button class="tab" data-tab="history" data-i18n="historyTab">السجل الشهري</button>
+      <button class="tab" data-tab="settings" data-i18n="settingsTab">الإعدادات</button>
+      <button class="tab" data-tab="backup" data-i18n="backupTab">النسخ الاحتياطي</button>
+    </nav>
+
+    <section id="calculatorPanel" class="panel tab-panel active">
+      <div class="section-heading"><div><h2 data-i18n="salaryDetails">تفاصيل الراتب</h2><p class="muted" data-i18n="editableNote">كل القيم قابلة للتعديل حسب نظام مؤسستك.</p></div></div>
+      <div class="form-grid">
+        <label><span data-i18n="month">الشهر</span><input id="salaryMonth" type="month"></label>
+        <label><span data-i18n="baseSalary">الراتب الأساسي (دج)</span><input id="baseSalary" type="number" min="0" step="0.01" value="24000"></label>
+        <label><span data-i18n="workingDays">أيام العمل الشهرية</span><input id="workingDays" type="number" min="1" step="1" value="22"></label>
+        <label><span data-i18n="hoursPerDay">ساعات العمل اليومية</span><input id="hoursPerDay" type="number" min="1" step="0.5" value="8"></label>
+        <label><span data-i18n="absenceDays">أيام الغياب</span><input id="absenceDays" type="number" min="0" step="0.25" value="0"></label>
+        <label><span data-i18n="absenceDeduction">اقتطاع الغياب (دج)</span><input id="absenceDeduction" type="number" min="0" step="0.01" placeholder="تلقائي إذا تركته فارغاً"></label>
+      </div>
+
+      <div class="subsection">
+        <div class="subhead"><h3 data-i18n="earnings">المكاسب والمنح</h3><button id="addAllowance" class="button secondary small" type="button" data-i18n="addAllowance">+ إضافة منحة</button></div>
+        <div class="form-grid">
+          <label><span data-i18n="transport">منحة النقل (دج)</span><input id="transport" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="basket">منحة السلة (دج)</span><input id="basket" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="nuisance">منحة الإزعاج (دج)</span><input id="nuisance" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="performance">منحة المردودية (دج)</span><input id="performance" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="saturdayHours">تعويض عمل السبت (دج)</span><input id="saturdayPay" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="overtime">الساعات الإضافية (دج)</span><input id="overtimePay" type="number" min="0" step="0.01" value="0"></label>
+        </div>
+        <div id="customAllowances" class="custom-list"></div>
+      </div>
+
+      <div class="subsection">
+        <h3 data-i18n="deductions">الاقتطاعات</h3>
+        <p class="notice" data-i18n="taxNotice">أدخل مبالغ CNAS وIRG وفق كشف راتبك أو الإعدادات المعتمدة في مؤسستك. لا يطبق التطبيق نسباً قانونية تلقائياً.</p>
+        <div class="form-grid">
+          <label><span data-i18n="cnas">CNAS (دج)</span><input id="cnas" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="irg">IRG (دج)</span><input id="irg" type="number" min="0" step="0.01" value="0"></label>
+          <label><span data-i18n="otherDeductions">اقتطاعات أخرى (دج)</span><input id="otherDeductions" type="number" min="0" step="0.01" value="0"></label>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="calculateBtn" class="button primary" type="button" data-i18n="calculate">احسب الراتب</button>
+        <button id="saveMonthBtn" class="button secondary" type="button" data-i18n="saveMonth">حفظ الشهر في السجل</button>
+        <button id="resetBtn" class="button ghost" type="button" data-i18n="reset">تفريغ الحقول</button>
+      </div>
+
+      <div class="results" aria-live="polite">
+        <div class="result-card total"><span data-i18n="netSalary">صافي الراتب</span><strong id="netResult">0.00 دج</strong><small data-i18n="netHint">المكاسب ناقص الاقتطاعات والغياب</small></div>
+        <div class="result-card"><span data-i18n="grossEarnings">مجموع المكاسب</span><strong id="grossResult">0.00 دج</strong></div>
+        <div class="result-card"><span data-i18n="totalDeductions">مجموع الاقتطاعات</span><strong id="deductionsResult">0.00 دج</strong></div>
+        <div class="result-card"><span data-i18n="absenceValue">قيمة الغياب</span><strong id="absenceResult">0.00 دج</strong></div>
+      </div>
+      <p id="statusMessage" class="status" role="status"></p>
+    </section>
+
+    <section id="historyPanel" class="panel tab-panel">
+      <div class="section-heading"><div><h2 data-i18n="monthlyHistory">السجل الشهري</h2><p class="muted" data-i18n="historyHint">تُحفظ الأشهر على هذا الجهاز فقط.</p></div></div>
+      <div id="historyList" class="history-list"><p class="muted" data-i18n="noHistory">لا توجد أشهر محفوظة بعد.</p></div>
+    </section>
+
+    <section id="settingsPanel" class="panel tab-panel">
+      <div class="section-heading"><div><h2 data-i18n="settingsTitle">إعدادات الحساب</h2><p class="muted" data-i18n="settingsHint">قيم افتراضية تساعدك على بدء إدخال الشهر.</p></div></div>
+      <div class="form-grid">
+        <label><span data-i18n="defaultBase">الراتب الأساسي الافتراضي (دج)</span><input id="defaultBase" type="number" min="0" step="0.01" value="24000"></label>
+        <label><span data-i18n="defaultDays">أيام العمل الافتراضية</span><input id="defaultDays" type="number" min="1" step="1" value="22"></label>
+        <label><span data-i18n="defaultHours">ساعات العمل اليومية الافتراضية</span><input id="defaultHours" type="number" min="1" step="0.5" value="8"></label>
+      </div>
+      <div class="actions-row"><button id="saveSettingsBtn" class="button primary" type="button" data-i18n="saveSettings">حفظ الإعدادات</button></div>
+    </section>
+
+    <section id="backupPanel" class="panel tab-panel">
+      <div class="section-heading"><div><h2 data-i18n="backupTitle">النسخ الاحتياطي واستعادة البيانات</h2><p class="muted" data-i18n="backupHint">احتفظ بنسخة من بياناتك لاستعادتها عند تغيير الجهاز أو المتصفح.</p></div></div>
+      <div class="backup-actions">
+        <button id="exportJsonBtn" class="button primary" type="button" data-i18n="exportJson">تصدير نسخة JSON</button>
+        <label class="button secondary file-button"><span data-i18n="importJson">استعادة نسخة JSON</span><input id="importJsonInput" type="file" accept="application/json,.json"></label>
+        <button id="exportCsvBtn" class="button secondary" type="button" data-i18n="exportCsv">تصدير السجل CSV</button>
+      </div>
+      <p class="notice" data-i18n="privacyNote">بيانات الرواتب محفوظة محلياً في متصفحك. لا تضع بيانات حساسة في مستودع GitHub أو في ملفات المشروع.</p>
+    </section>
+  </main>
+
+  <footer><strong>PAYFLOW</strong> · <span data-i18n="footer">إدارة ذكية، حسابات دقيقة</span><small>Version 1.0</small></footer>
+  <script src="js/i18n.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
